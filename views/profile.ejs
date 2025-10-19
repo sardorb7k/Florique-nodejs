@@ -1,0 +1,84 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header text-center">
+        <h4>Your Profile</h4>
+      </div>
+      <div class="card-body text-center">
+        <% if (profile.image) { %>
+        <img
+          src="<%= profile.image %>"
+          alt="Profile Image"
+          class="rounded-circle mb-3"
+          width="120"
+          height="120"
+          style="object-fit: cover"
+        />
+        <% } else { %>
+        <i class="bi bi-person-circle fs-1 text-secondary mb-3"></i>
+        <% } %>
+
+        <form
+          action="/profile"
+          method="post"
+          enctype="multipart/form-data"
+          class="row g-3 text-start"
+        >
+          <div class="col-12">
+            <label class="form-label">Profile Image</label>
+            <input
+              type="file"
+              name="image"
+              class="form-control"
+              accept="image/*"
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input value="<%= user.email %>" class="form-control" disabled />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">First name</label>
+            <input
+              name="firstName"
+              value="<%= profile.firstName || '' %>"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Last name</label>
+            <input
+              name="lastName"
+              value="<%= profile.lastName || '' %>"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Address</label>
+            <input
+              name="address"
+              value="<%= profile.address || '' %>"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Phone</label>
+            <input
+              name="phone"
+              value="<%= profile.phone || '' %>"
+              class="form-control"
+            />
+          </div>
+
+          <div class="text-center mt-4">
+            <button class="btn btn-primary w-100">Update Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

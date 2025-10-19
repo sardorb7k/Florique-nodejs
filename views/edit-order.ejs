@@ -1,0 +1,65 @@
+<div class="row justify-content-center">
+    <div class="col-md-6">
+      <h4 class="fw-bold mb-4">Edit Order</h4>
+  
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+  
+      <form action="/orders/<%= order.id %>/edit" method="POST">
+        <div class="mb-3">
+          <label class="form-label">FIO</label>
+          <input
+            type="text"
+            name="fio"
+            class="form-control"
+            value="<%= order.fio %>"
+            required
+          />
+        </div>
+  
+        <div class="mb-3">
+          <label class="form-label">Region</label>
+          <select name="region" class="form-control" required>
+            <option value=""  style="
+            background-color: #121212 !important;
+            border: none !important;
+          ">Select region</option>
+            <% ["Tashkent", "Samarkand", "Bukhara", "Andijan", "Fergana", "Namangan", "Khorezm", "Navoi"].forEach(r => { %>
+              <option value="<%= r %>"  style="
+                background-color: #121212 !important;
+                border: none !important;
+              " <%= order.region === r ? "selected" : "" %>><%= r %></option>
+            <% }) %>
+          </select>
+        </div>
+  
+        <div class="mb-3">
+          <label class="form-label">Phone</label>
+          <input
+            type="text"
+            name="phone"
+            class="form-control"
+            value="<%= order.phone %>"
+            placeholder="+998 90 123-45-67"
+            required
+          />
+        </div>
+  
+        <div class="mb-3">
+          <label class="form-label">Product</label>
+          <select name="productId" class="form-control" required>
+            <% products.forEach(p => { %>
+              <option value="<%= p.id %>"  style="
+                background-color: #121212 !important;
+                border: none !important;
+              " <%= order.productId === p.id ? "selected" : "" %>><%= p.title %></option>
+            <% }) %>
+          </select>
+        </div>
+  
+        <button class="btn btn-primary fw-bold">Save Changes</button>
+      </form>
+    </div>
+  </div>
+  

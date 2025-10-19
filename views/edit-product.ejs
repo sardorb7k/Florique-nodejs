@@ -1,0 +1,118 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h4 class="fw-bold mb-4">Edit Product</h4>
+
+    <form
+      action="/products/<%= product.id %>/edit"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input
+          type="text"
+          name="title"
+          class="form-control"
+          value="<%= product.title %>"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Product Image</label>
+        <div
+          id="dropzone"
+          class="border-dashed rounded p-4 text-center"
+          style="cursor: pointer; transition: 0.2s"
+        >
+          <p class="mb-2 text-muted">
+            Drag & drop image here or click to change
+          </p>
+          <input
+            type="file"
+            name="image"
+            accept="image/*"
+            class="form-control d-none"
+            id="imageInput"
+          />
+          <img
+            id="preview"
+            src="<%= product.image || '' %>"
+            alt=""
+            class="img-fluid mt-3 <%= product.image ? '' : 'd-none' %> rounded"
+            style="max-height: 200px"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea
+          name="description"
+          class="form-control"
+          rows="3"
+          minlength="10"
+          maxlength="250"
+          required
+        >
+  <%= product.description %></textarea
+        >
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input
+          type="number"
+          name="price"
+          class="form-control"
+          value="<%= product.price %>"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <input
+          type="number"
+          name="stock"
+          class="form-control"
+          value="<%= product.stock %>"
+          required
+        />
+      </div>
+
+      <button class="btn btn-primary fw-bold">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const dropzone = document.getElementById("dropzone");
+  const imageInput = document.getElementById("imageInput");
+  const preview = document.getElementById("preview");
+
+  dropzone.addEventListener("click", () => imageInput.click());
+
+  dropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+  });
+
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    imageInput.files = e.dataTransfer.files;
+    previewImage();
+  });
+
+  imageInput.addEventListener("change", previewImage);
+
+  function previewImage() {
+    const file = imageInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      preview.src = e.target.result;
+      preview.classList.remove("d-none");
+    };
+    reader.readAsDataURL(file);
+  }
+</script>

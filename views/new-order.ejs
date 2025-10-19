@@ -1,0 +1,124 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h4 class="fw-bold mb-4">Place Order for <%= product.title %></h4>
+
+    <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form action="/orders/new/<%= product.id %>" method="POST">
+      <div class="mb-3">
+        <label class="form-label">FIO</label>
+        <input
+          type="text"
+          name="fio"
+          class="form-control"
+          value="<%= form?.fio || '' %>"
+          required
+          placeholder="John Doe"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Region</label>
+        <select name="region" class="form-control" required>
+          <option
+            value=""
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Select region
+          </option>
+          <option
+            value="Tashkent"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Tashkent
+          </option>
+          <option
+            value="Samarkand"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Samarkand
+          </option>
+          <option
+            value="Bukhara"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Bukhara
+          </option>
+          <option
+            value="Andijan"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Andijan
+          </option>
+          <option
+            value="Fergana"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Fergana
+          </option>
+          <option
+            value="Namangan"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Namangan
+          </option>
+          <option
+            value="Khorezm"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Khorezm
+          </option>
+          <option
+            value="Navoi"
+            style="
+              background-color: #121212 !important;
+              border: none !important;
+            "
+          >
+            Navoi
+          </option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input
+          type="text"
+          name="phone"
+          class="form-control"
+          placeholder="+998 90 123-45-67"
+          value="<%= form?.phone || '' %>"
+          required
+        />
+      </div>
+
+      <button class="btn btn-primary fw-bold">Submit Order</button>
+    </form>
+  </div>
+</div>
